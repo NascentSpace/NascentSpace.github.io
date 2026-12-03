@@ -1,12 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" data-ws-project="ac0cb73e-ea66-48f3-98d6-9fa494a74c03" data-ws-version="0" data-ws-last-published="2026-12-03T07:18:10.617Z">
+<html>
+  <div class="aurora-bg"></div>
+  <link rel="stylesheet" href="style2.css">
   <head>
-    <div className="aurora-bg"></div>
-    <link rel="stylesheet" type="text/css" href="style2.css">
-    <meta charSet="UTF-8" />
-    <title>Nascent Space</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- tsParticles engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
+    <!-- Slim bundle (exposes loadSlim globally) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
+    <div id="tsparticles"></div>
+    <script>
+      (async () => {
+        await loadSlim(tsParticles);
+
+        await tsParticles.load({
+          id: "tsparticles",
+          options: {
+            particles: {
+              number: { value: 160 },
+              links: {
+                enable: false
+              },
+              opacity: {
+                value: { min: 0.1, max: 0.9 },
+                animation: {
+                  enable: true,
+                  speed: 0.8,
+                  sync: false
+                }
+              },
+              size: {
+                value: { min: 0.8, max: 3 }
+              },
+              move: {
+                enable: true,
+                speed: 0.35,
+                random: true
+              }
+            }
+          }
+        });
+      })();
+    </script>
+    <div class="grain-overlay" width="100vw" height="100vh"></div>
   </head>
   <body>
-    <div id="aurora-bg"></div>
+    <div class="centerbox">
+      <div class="header">Nascent Space</div>
+      <div class="row"">
+        <div class="column">
+          <div class="menubutton">
+            <p>archive</p>
+          </div>
+        </div>
+        <div class="column">
+          <div class="menubutton" style="transform: translateX(1vw);">
+            <p>work</p>
+          </div>
+        </div>
+        <div class="column"">
+          <div class="menubutton">
+            <p>blog</p>
+          </div>
+        </div>
+        <div class="column"">
+          <div class="menubutton">
+            <p>about</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
+
+
+</html>
