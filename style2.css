@@ -99,7 +99,7 @@ canvas {
   display: flex;
   font-family: Stereo;
 
-  color: rgb(255, 255, 255);
+  color: rgb(235, 235, 235);
   justify-content: center;
   align-items: center;
   font-size: 7vw;
@@ -127,9 +127,9 @@ canvas {
 }
 
 .menubutton{
-  -webkit-box-shadow: 12px 29px 81px 0px rgba(0,0,0,0.75);
-  -moz-box-shadow: 12px 29px 81px 0px rgba(0,0,0,0.75);
-  box-shadow: 12px 29px 81px 0px black inset;
+  -webkit-box-shadow: 12px 29px 81px 0px rgba(250, 163, 163, 0.75);
+  -moz-box-shadow: 12px 29px 81px 0px rgba(252, 245, 245, 0.75);
+  box-shadow: 12px 29px 81px 0px rgba(17, 17, 17, 0.75) inset;
   -moz-transition: var(--transtime) ease-in-out;
   -o-transition: var(--transtime) ease-in-out;
   -webkit-transition: var(--transtime) ease-in-out;
@@ -148,7 +148,7 @@ canvas {
   padding-bottom: 0.2vh;
   padding-left: 1.5vw;
   padding-right: 1.5vw;
-  background-color: rgba(154, 17, 218, 0.281);
+  background-color: rgba(195, 81, 248, 0.281);
   border-radius: 1.5vw;
 }
 
@@ -159,4 +159,52 @@ canvas {
   transition: var(--transtime) ease-in-out;
   transition-property: background-color;
   background-color: rgba(99, 101, 241, 0.911);
+}
+
+.menubutton > p{
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media only screen and (orientation:portrait) {
+    
+    html{
+        overflow-y: hidden;
+        font-size: small;
+    }
+    
+    body {
+        position: relative;
+        overflow: hidden;
+        height: 100dvh;
+    }
+
+    .header{
+        font-size: 8vw;
+    }
+
+    .centerbox{
+      min-width: 80vw;
+    }
+
+    .row {
+      display: -webkit-flex;
+      display:flex;
+      min-width: 80vw;
+
+    }
+
+    .gridcontainer{
+        top: calc(50vh - 6.6rem);
+    }
+    
+    .menubutton{
+      font-size: 3vw;
+    }
+}
+
+.noselect {
+  -webkit-user-select: none; /* Safari */
+  user-select: none; /* Non-prefixed version, 
+                        currently supported by all other modern browsers */
 }
