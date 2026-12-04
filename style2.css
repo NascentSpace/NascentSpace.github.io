@@ -9,6 +9,29 @@
   src:  url('fonts/Stereofunk.ttf') format('woff2'),
         url('fonts/Stereofunk.ttf') format('woff');
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: .33s;
+}
+
+::view-transition-old(root) {
+  animation: .33s ease-in both leave;
+}
+
+::view-transition-new(root) {
+  animation: .33s ease-in both enter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
 body {
   margin: 0;
   height: 100%;
@@ -104,6 +127,7 @@ canvas {
   align-items: center;
   font-size: 7vw;
   width: 100%;
+  padding-top: 1vh;
   padding-bottom: 1vh;
 }
 
