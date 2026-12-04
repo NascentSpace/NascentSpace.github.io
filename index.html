@@ -5,11 +5,12 @@
   <head>
     <title Nascent Space></title>
     <meta charset="UTF-8">
-    <meta name="description" content="Brisbane 3D Digital Artist and Video Editor">
+    <meta name="description" content="Brisbane based 3D Digital Artist and Video Editor">
     <meta name="author" content="Hailey B">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8" />
+    <script type="text/javascript" src="func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
     <!-- tsParticles engine -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
@@ -18,8 +19,10 @@
     <div id="tsparticles"></div>
     <script>
       (async () => {
+        if (window.MobileCheck) {
+          return
+        }
         await loadSlim(tsParticles);
-
         await tsParticles.load({
           id: "tsparticles",
           options: {
