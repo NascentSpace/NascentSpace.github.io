@@ -4,17 +4,24 @@
   <head>
     <title Nascent Space></title>
     <meta charset="UTF-8">
-    <meta name="description" content="Brisbane based 3D Digital Artist and Video Editor">
+    <meta name="description" content="The Archives!">
     <meta name="author" content="Hailey B">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8" />
+    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8"/>
     <script type="text/javascript" src="func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
     <div class="grain-overlay" width="100vw" height="100vh"></div>
   </head>
-  <body>
-    <a class="artbutton" id="button1">ART</a>
-    <div class="archivebg" id="crts"></div>
+  <body style="min-height: 100vh;margin: 0;display: flex;flex-direction: column;">
+    <div class="bgimg" id="archive">
+         <img src="archive/base.gif" alt="">
+             <a href="#" class="artbutton" style="--x: 21; --y: 33;" onmouseover="this.parentElement.querySelector('img').src='archive/art.gif'" onmouseout="this.parentElement.querySelector('img').src='archive/base.gif'">
+             </a>
+             <a href="#" class="artbutton" style="--x: 43; --y: 61;" onmouseover="this.parentElement.querySelector('img').src='archive/games.gif'" onmouseout="this.parentElement.querySelector('img').src='archive/base.gif'">
+             </a>
+             <a href="#" class="artbutton" style="--x: 58; --y: 33;" onmouseover="this.parentElement.querySelector('img').src='archive/film.gif'" onmouseout="this.parentElement.querySelector('img').src='archive/base.gif'">
+             </a>
+    </div>
   </body>
 </html>
