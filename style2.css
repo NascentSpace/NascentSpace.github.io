@@ -36,6 +36,7 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
+  background-color: black;
 }
 
 
@@ -158,6 +159,8 @@ canvas {
   -o-transition: var(--transtime) ease-in-out;
   -webkit-transition: var(--transtime) ease-in-out;
   transition: var(--transtime) ease-in-out;
+  text-decoration: none;
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -168,8 +171,8 @@ canvas {
   line-height: 100%;
   font-size: 2vw;
   width: fit-content;
-  padding-top: 0.2vh;
-  padding-bottom: 0.2vh;
+  padding-top: 0.1vh;
+  padding-bottom: 0.1vh;
   padding-left: 1.5vw;
   padding-right: 1.5vw;
   background-color: rgba(195, 81, 248, 0.281);
@@ -188,6 +191,28 @@ canvas {
 .menubutton > p{
   -webkit-user-select: none;
   user-select: none;
+}
+
+.bgimg {
+  margin-top: auto;
+  position: relative;      /* buttons anchor to this box */
+  bottom: 0px;
+}
+
+.bgimg img {
+  display: block;
+  width: 100%;
+  height: auto;            /* box height == scaled image height */
+}
+
+.artbutton {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 12%;               /* scales with image width */
+  aspect-ratio: 1;         /* keeps shape as it scales */
+  min-width: 0;            /* important: drop your min-width/height, they fight scaling */
+  min-height: 0;
 }
 
 @media only screen and (orientation:portrait) {
