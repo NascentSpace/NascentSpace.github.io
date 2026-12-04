@@ -10,11 +10,6 @@ window.mobileCheck = function() {
   return check;
 };
 
-var Menu1 = false;
-var Menu2 = false;
-var Menu3 = false;
-var Menu4 = false;
-
 function TestsFunction() {
     var T = document.getElementById("TestsDiv");
     if (T.style.display==="none"){
@@ -81,7 +76,6 @@ const stopVideos = () => {
 document.addEventListener("visibilitychange", function() {
     if (document.hidden){
         console.log("Browser tab is hidden")
-        menuexpand2()
     } else {
         console.log("Browser tab is visible")
     }
