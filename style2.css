@@ -223,6 +223,8 @@ canvas {
   color: white;
   padding-top: auto;
   font-family: Stereo;
+  margin: 0px;
+  margin-top: 8vh;
 }
 
 @media (orientation:portrait) {
