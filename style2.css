@@ -157,7 +157,7 @@ canvas {
   color: rgb(255, 255, 255);
   justify-content: center;
   align-items: center;
-  font-size: clamp(2rem,7vw,5rem);
+  font-size: clamp(2rem,7vw,4.8rem);
   width: 100%;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
