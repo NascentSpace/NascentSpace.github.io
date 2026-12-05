@@ -36,6 +36,8 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
+  justify-content: center;
+  align-items: center;
   background-color: black;
 }
 
@@ -195,27 +197,35 @@ canvas {
 
 .bgimg {
   margin-top: auto;
-  position: relative;      /* buttons anchor to this box */
+  position: relative;
   bottom: 0px;
 }
 
 .bgimg img {
   display: block;
   width: 100%;
-  height: auto;            /* box height == scaled image height */
+  min-width: 1000px;
+  height: auto;
 }
 
 .artbutton {
   position: absolute;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
-  width: 12%;               /* scales with image width */
-  aspect-ratio: 1;         /* keeps shape as it scales */
-  min-width: 0;            /* important: drop your min-width/height, they fight scaling */
+  width: 12%;
+  aspect-ratio: 1;
+  min-width: 0;
   min-height: 0;
 }
 
-@media only screen and (orientation:portrait) {
+.archiveheader{
+  font-size: 5vw;
+  color: white;
+  padding-top: auto;
+  font-family: Stereo;
+}
+
+@media (orientation:portrait) {
     
     html{
         overflow-y: hidden;
@@ -226,6 +236,8 @@ canvas {
         position: relative;
         overflow: hidden;
         height: 100dvh;
+        justify-content: center;
+        align-items: center;
     }
 
     .header{
@@ -249,6 +261,21 @@ canvas {
     
     .menubutton{
       font-size: 3vw;
+    }
+
+    .bgimg{
+      width: auto;
+    }
+
+    .bgimg img{
+      width: auto;
+      height: auto;
+      max-width: 160vw;
+    }
+
+    .archiveheader{
+      padding-top: 5vh;
+      font-size: 8vw;
     }
 }
 
