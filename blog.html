@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <div class="aurora-bg"></div>
+  <link rel="stylesheet" href="style2.css">
+  <head>
+    <title Nascent Space></title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Brisbane based 3D Digital Artist and Video Editor">
+    <meta name="author" content="Hailey B">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8" />
+    <script type="text/javascript" src="scripts/func.js"></script>
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <!-- tsParticles engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
+    <!-- Slim bundle (exposes loadSlim globally) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
+    <div id="tsparticles"></div>
+    <script>
+      (async () => {
+        if (window.MobileCheck) {
+          return
+        }
+        await loadSlim(tsParticles);
+        await tsParticles.load({
+          id: "tsparticles",
+          options: {
+            particles: {
+              number: { value: 160 },
+              links: {
+                enable: false
+              },
+              opacity: {
+                value: { min: 0.1, max: 0.9 },
+                animation: {
+                  enable: true,
+                  speed: 0.8,
+                  sync: false
+                }
+              },
+              size: {
+                value: { min: 0.8, max: 3 }
+              },
+              move: {
+                enable: true,
+                speed: 0.35,
+                random: true
+              }
+            }
+          }
+        });
+      })();
+    </script>
+    <div class="grain-overlay" width="100vw" height="100vh"></div>
+  </head>
+  <body>
+    <div class="centerbox" style="top:8%">
+      <h1 class="header trans1">Nascent Space</h1>
+      <div class="row">
+        <div class="column">
+          <a class="menubutton trans2" href="archive.html">
+            <p>archive</p>
+          </a>
+        </div>
+        <div class="column">
+          <a class="menubutton trans3" style="transform: translateX(0.5rem);" href="work.html">
+            <p>work</p>
+          </a>
+        </div>
+        <div class="column">
+          <a class="menubutton trans4" href="blog.html">
+            <p>blog</p>
+          </a>
+        </div>
+        <div class="column">
+          <a class="menubutton trans5" href="about.html">
+            <p>about</p>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <p>Pretend theres something here for now pls</p>
+    </div>
+  </body>
+</html>

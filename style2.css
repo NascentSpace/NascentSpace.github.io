@@ -215,6 +215,19 @@ canvas {
   user-select: none;
 }
 
+.content{
+  background-color: rgba(252, 245, 245, 0.356);
+  position: absolute;
+  height: 60%;
+  width: clamp(25rem,80%,80rem);
+  left:50%;
+  top:50%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  justify-content: center;
+  flex-direction:row
+}
+
 .bgimg {
   margin-top: auto;
   position: relative;
@@ -276,13 +289,13 @@ canvas {
     }
 
     .centerbox{
-      min-width: clamp(25rem,80vw,80rem);
+      min-width: clamp(25rem,80vw,60rem);
     }
 
     .row {
       display: -webkit-flex;
       display:flex;
-      min-width: 80vw;
+      min-width: 100%;
 
     }
 
