@@ -117,7 +117,7 @@ canvas {
   position:absolute;
   top: 45%;
   left:50%;
-  width: 65vw;
+  width: clamp(10rem,65vw,45rem);
   transform: translate(-50%,-50%);
 }
 
@@ -128,7 +128,7 @@ canvas {
   color: rgb(235, 235, 235);
   justify-content: center;
   align-items: center;
-  font-size: 7vw;
+  font-size: clamp(2rem,7vw,5rem);
   width: 100%;
   padding-top: 1vh;
   padding-bottom: 1vh;
@@ -139,7 +139,6 @@ canvas {
   display: -webkit-flex;
   display: flex;
   min-width: 30vw;
-
 }
 
 /* Four columns that sit next to each other with uneven width */
@@ -167,16 +166,16 @@ canvas {
   justify-content: center;
   align-items: center;
   text-align: center;
-  letter-spacing: 0.5vw;
+  letter-spacing: 0.2rem;
   font-family: Stereo;
   height: 100%;
   line-height: 100%;
-  font-size: 2vw;
+  font-size: clamp(1.0rem,2vw,1.6rem);
   width: fit-content;
-  padding-top: 0.1vh;
-  padding-bottom: 0.1vh;
-  padding-left: 1.5vw;
-  padding-right: 1.5vw;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+  padding-left: clamp(1rem,1.5vw,1.2rem);
+  padding-right: clamp(1rem,1.5vw,1.2rem);
   background-color: rgba(195, 81, 248, 0.281);
   border-radius: 1.5vw;
 }
@@ -204,8 +203,12 @@ canvas {
 .bgimg img {
   display: block;
   width: 100%;
-  min-width: 1000px;
   height: auto;
+  mask-image:
+    radial-gradient(ellipse 39% 400% at 50% 45%,
+      #000000 60%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, transparent 0%, #000000 0%);
+  mask-composite: intersect;
 }
 
 .artbutton {
@@ -219,12 +222,17 @@ canvas {
 }
 
 .archiveheader{
-  font-size: 5vw;
+  font-size: 3rem;
   color: white;
   padding-top: auto;
   font-family: Stereo;
   margin: 0px;
-  margin-top: 8vh;
+  margin-top: 2rem;
+}
+
+.returnbutton{
+  font-size: 1.5rem;
+  color: white;
 }
 
 @media (orientation:portrait) {
@@ -243,11 +251,11 @@ canvas {
     }
 
     .header{
-        font-size: 8vw;
+        font-size: clamp(2.5rem,8vw,6.5rem);
     }
 
     .centerbox{
-      min-width: 80vw;
+      min-width: clamp(25rem,80vw,55rem);
     }
 
     .row {
@@ -262,7 +270,7 @@ canvas {
     }
     
     .menubutton{
-      font-size: 3vw;
+      font-size: clamp(0.8rem,2.5vw,2.0rem);
     }
 
     .bgimg{
@@ -272,12 +280,17 @@ canvas {
     .bgimg img{
       width: auto;
       height: auto;
-      max-width: 120vw;
+      max-width: 180vw;
+      transform: translate(2%);
     }
 
     .archiveheader{
-      padding-top: 5vh;
-      font-size: 8vw;
+      padding-top: 15vh;
+      font-size: 4rem;
+    }
+
+    .returnbutton{
+      font-size: 2rem;
     }
 }
 

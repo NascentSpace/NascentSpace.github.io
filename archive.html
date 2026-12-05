@@ -9,13 +9,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8"/>
-    <script type="text/javascript" src="func.js"></script>
+    <script type="text/javascript" src="scripts/func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
     <div class="grain-overlay" width="100vw" height="100vh"></div>
+    <div class="hidden">
+      <script>
+        var images = new Array()
+        function preload() {
+          for (i = 0; i < preload.arguments.length; i++) {
+            images[i] = new Image()
+            images[i].src = preload.arguments[i]
+          }
+        }
+        preload(
+          "img/art.gif",
+          "img/film.gif",
+          "img/games.gif"
+        )
+        
+      </script>
+    </div>
   </head>
   <body style="min-height: 100vh;margin: 0;display: flex;flex-direction: column;">
     <h1 class="archiveheader">The Archive</h1>
-    <a href="index.html" style="color: white; font-size: 2vw;">Return</a>
+    <a class="returnbutton" href="index.html">Return</a>
     <div class="bgimg" id="archive">
          <img src="img/base.gif" alt="">
              <a href="https://www.artstation.com/nascentspace" class="artbutton" style="--x: 21; --y: 33;" onmouseover="this.parentElement.querySelector('img').src='img/art.gif'" onmouseout="this.parentElement.querySelector('img').src='img/base.gif'">
