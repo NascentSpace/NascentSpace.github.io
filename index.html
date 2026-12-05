@@ -10,12 +10,10 @@
     <meta name="author" content="Hailey B">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8" />
+    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8"/>
     <script type="text/javascript" src="scripts/func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
-    <!-- tsParticles engine -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js" defer></script>
-    <!-- Slim bundle (exposes loadSlim globally) -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js" defer></script>
     <div id="tsparticles"></div>
     <div class="grain-overlay"></div>
@@ -48,8 +46,6 @@
       </div>
     </div>
     <script>
-      // Must register BEFORE pagereveal fires (~first paint), so it
-      // can't live inside the 'load' callback. Runs at end of body: fine.
       window.__pendingVT = null;
       if ('onpagereveal' in window) {
         addEventListener('pagereveal', (e) => {
@@ -91,12 +87,9 @@
         }
 
         if (window.__pendingVT) {
-          // A transition is running (or already finished) — await its promise.
           await window.__pendingVT;
           start();
         } else {
-          // No transition this load (direct visit, reload, non-Chromium):
-          // small grace period in case a transition starts right after load.
           let started = false;
           const guard = setTimeout(() => { if (!started) { started = true; start(); } }, 300);
           if ('onpagereveal' in window) {

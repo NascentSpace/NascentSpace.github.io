@@ -23,9 +23,9 @@
 }
 
 ::view-transition-old(root) {
-  animation: slide-out 0.5s;
+  animation: slide-out 0.8s;
 }
 
 ::view-transition-new(root) {
-  animation: slide-in 0.5s;
+  animation: slide-in 0.8s;
 }
