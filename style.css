@@ -10,50 +10,11 @@
         url('fonts/Stereofunk.ttf') format('woff');
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-group(*) { animation-duration: 0.3s; }
-
-@keyframes slide-in {
-  from {
-    transform: translateY(100vh);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-out {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-100vh);
-  }
-}
-
-::view-transition-old(root) {
-  animation: slide-out 0.5s;
-}
-
-::view-transition-new(root) {
-  animation: slide-in 0.5s;
-}
-
-.transup{
-  view-transition-name: up;
-}
-
-
-
-
-@media (prefers-reduced-motion: reduce) {
+/*@media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
     animation-duration: 0s;
   }
-}
+}*/
 
 body {
   margin: 0;
@@ -62,6 +23,17 @@ body {
   justify-content: center;
   align-items: center;
   background-color: black;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;          /* critical: lets clicks pass through */
+  z-index: 10;
+  background:
+    linear-gradient(to top,
+      rgb(0, 0, 0), transparent 20%);
 }
 
 canvas {
