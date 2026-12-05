@@ -14,37 +14,38 @@
   navigation: auto;
 }
 
-::view-transition-group(*){
-  animation-duration: 1s;
+::view-transition-group(*) { animation-duration: 0.3s; }
+
+@keyframes slide-in {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
-::view-transition-old {
-  animation: .33s ease-in both leave;
+@keyframes slide-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
 }
 
-::view-transition-new {
-  animation: .33s ease-in both enter;
+::view-transition-old(root) {
+  animation: slide-out 0.5s;
 }
 
-.trans1{
-  view-transition-name: square1;
+::view-transition-new(root) {
+  animation: slide-in 0.5s;
 }
 
-.trans2{
-  view-transition-name: square2;
+.transup{
+  view-transition-name: up;
 }
 
-.trans3{
-  view-transition-name: square3;
-}
-
-.trans4{
-  view-transition-name: square4;
-}
-
-.trans5{
-  view-transition-name: square5;
-}
 
 
 
@@ -131,6 +132,15 @@ canvas {
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: 9999;
+}
+
+#tsparticles {
+  opacity: 0;
+  transition: opacity .8s ease-out;
+}
+
+#tsparticles.visible {
+  opacity: 1;
 }
 
 .centerbox{
@@ -316,6 +326,10 @@ canvas {
       height: auto;
       max-width: 180vw;
       transform: translate(2%);
+    }
+
+    .artbutton{
+      transform: translate(15%);
     }
 
     .archiveheader{

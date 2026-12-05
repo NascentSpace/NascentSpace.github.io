@@ -13,45 +13,10 @@
     <script type="text/javascript" src="scripts/func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
     <!-- tsParticles engine -->
-    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js" defer></script>
     <!-- Slim bundle (exposes loadSlim globally) -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
     <div id="tsparticles"></div>
-    <script>
-      (async () => {
-        if (window.MobileCheck) {
-          return
-        }
-        await loadSlim(tsParticles);
-        await tsParticles.load({
-          id: "tsparticles",
-          options: {
-            particles: {
-              number: { value: 160 },
-              links: {
-                enable: false
-              },
-              opacity: {
-                value: { min: 0.1, max: 0.9 },
-                animation: {
-                  enable: true,
-                  speed: 0.8,
-                  sync: false
-                }
-              },
-              size: {
-                value: { min: 0.8, max: 3 }
-              },
-              move: {
-                enable: true,
-                speed: 0.35,
-                random: true
-              }
-            }
-          }
-        });
-      })();
-    </script>
     <div class="grain-overlay" width="100vw" height="100vh"></div>
   </head>
   <body>
@@ -83,5 +48,69 @@
     <div class="content">
       <p>Pretend theres something here for now pls</p>
     </div>
+    <script>
+      // Must register BEFORE pagereveal fires (~first paint), so it
+      // can't live inside the 'load' callback. Runs at end of body: fine.
+      window.__pendingVT = null;
+      if ('onpagereveal' in window) {
+        addEventListener('pagereveal', (e) => {
+          if (e.viewTransition) {
+            window.__pendingVT = e.viewTransition.finished.catch(() => {});
+          }
+        }, { once: true });
+      }
+
+      window.addEventListener('load', async () => {
+        try { await loadSlim(tsParticles); } catch (e) { return; }
+
+        const start = () => {
+          const el = document.getElementById('tsparticles');
+          const isMobile = typeof MobileCheck === 'function' && MobileCheck();
+
+          tsParticles.load({
+            id: "tsparticles",
+            options: {
+              particles: {
+                number: { value: isMobile ? 25 : 60 },
+                links: { enable: false },
+                opacity: {
+                  value: { min: 0.1, max: 0.9 },
+                  animation: { enable: true, speed: 0.8, sync: false }
+                },
+                size: { value: { min: 0.8, max: 3 } },
+                move: { enable: true, speed: 0.35, random: true }
+              }
+            }
+          }).then(() => {
+            requestAnimationFrame(() => el.classList.add('visible'));
+          });
+        };
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          start();
+          return;
+        }
+
+        if (window.__pendingVT) {
+          // A transition is running (or already finished) — await its promise.
+          await window.__pendingVT;
+          start();
+        } else {
+          // No transition this load (direct visit, reload, non-Chromium):
+          // small grace period in case a transition starts right after load.
+          let started = false;
+          const guard = setTimeout(() => { if (!started) { started = true; start(); } }, 300);
+          if ('onpagereveal' in window) {
+            addEventListener('pagereveal', (e) => {
+              clearTimeout(guard);
+              started = true;
+              if (e.viewTransition) {
+                e.viewTransition.finished.catch(() => {}).then(start);
+              } else { start(); }
+            }, { once: true });
+          }
+        }
+      });
+    </script>
   </body>
 </html>
