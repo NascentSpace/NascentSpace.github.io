@@ -14,15 +14,15 @@
   navigation: auto;
 }
 
-::view-transition-group(*) {
-  animation-duration: .33s;
+::view-transition-group{
+  animation-duration: 0.5s;
 }
 
-::view-transition-old(root) {
+::view-transition-old {
   animation: .33s ease-in both leave;
 }
 
-::view-transition-new(root) {
+::view-transition-new {
   animation: .33s ease-in both enter;
 }
 
@@ -272,7 +272,7 @@ canvas {
     .bgimg img{
       width: auto;
       height: auto;
-      max-width: 160vw;
+      max-width: 120vw;
     }
 
     .archiveheader{

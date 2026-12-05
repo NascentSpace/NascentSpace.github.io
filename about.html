@@ -3,6 +3,14 @@
   <div class="aurora-bg"></div>
   <link rel="stylesheet" href="style2.css">
   <head>
+    <title Nascent Space></title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Brisbane based 3D Digital Artist and Video Editor">
+    <meta name="author" content="Hailey B">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="google-site-verification" content="PvSGJuBos10x1HiLwkC3OrX2iswb2xCjf8ZAkJ403i8" />
+    <script type="text/javascript" src="scripts/func.js"></script>
     <link rel="icon" type="image/png" href="Favicon.png">
     <!-- tsParticles engine -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
@@ -11,8 +19,10 @@
     <div id="tsparticles"></div>
     <script>
       (async () => {
+        if (window.MobileCheck) {
+          return
+        }
         await loadSlim(tsParticles);
-
         await tsParticles.load({
           id: "tsparticles",
           options: {
@@ -25,7 +35,7 @@
                 value: { min: 0.1, max: 0.9 },
                 animation: {
                   enable: true,
-                  speed: 1.2,
+                  speed: 0.8,
                   sync: false
                 }
               },
@@ -34,7 +44,7 @@
               },
               move: {
                 enable: true,
-                speed: 0.65,
+                speed: 0.35,
                 random: true
               }
             }
@@ -45,13 +55,14 @@
     <div class="grain-overlay" width="100vw" height="100vh"></div>
   </head>
   <body>
-    <div class="centerbox">
-      <div class="header">Nascent Space</div>
+    <div class="centerbox" style="top:15%">
+      <h1 class="header">Nascent Space
+      </h1>
       <div class="row">
         <div class="column">
-          <div class="menubutton">
+          <a class="menubutton" href="archive.html">
             <p>archive</p>
-          </div>
+          </a>
         </div>
         <div class="column">
           <div class="menubutton" style="transform: translateX(1vw);">
@@ -64,11 +75,14 @@
           </div>
         </div>
         <div class="column">
-          <div class="menubutton">
+          <a class="menubutton" href="about.html">
             <p>about</p>
-          </div>
+          </a>
         </div>
       </div>
+    </div>
+    <div class="content">
+      <p>Hello!</p>
     </div>
   </body>
 </html>
