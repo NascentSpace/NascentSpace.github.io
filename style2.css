@@ -14,8 +14,8 @@
   navigation: auto;
 }
 
-::view-transition-group{
-  animation-duration: 0.5s;
+::view-transition-group(*){
+  animation-duration: 1s;
 }
 
 ::view-transition-old {
@@ -25,6 +25,28 @@
 ::view-transition-new {
   animation: .33s ease-in both enter;
 }
+
+.trans1{
+  view-transition-name: square1;
+}
+
+.trans2{
+  view-transition-name: square2;
+}
+
+.trans3{
+  view-transition-name: square3;
+}
+
+.trans4{
+  view-transition-name: square4;
+}
+
+.trans5{
+  view-transition-name: square5;
+}
+
+
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
@@ -41,10 +63,8 @@ body {
   background-color: black;
 }
 
-
 canvas {
   display: block;
-  vertical-align: bottom;
 }
 
 .aurora-bg {
@@ -124,14 +144,15 @@ canvas {
 .header{
   display: flex;
   font-family: Stereo;
-
-  color: rgb(235, 235, 235);
+  color: rgb(255, 255, 255);
   justify-content: center;
   align-items: center;
   font-size: clamp(2rem,7vw,5rem);
   width: 100%;
-  padding-top: 1vh;
-  padding-bottom: 1vh;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin: auto;
+  text-shadow: 5px,5px,black;
 }
 
 /* Container for flexboxes */
@@ -255,7 +276,7 @@ canvas {
     }
 
     .centerbox{
-      min-width: clamp(25rem,80vw,55rem);
+      min-width: clamp(25rem,80vw,80rem);
     }
 
     .row {
